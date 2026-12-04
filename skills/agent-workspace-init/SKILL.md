@@ -1,79 +1,81 @@
 ---
 name: agent-workspace-init
-description: Initializes a clean, Agent-friendly local workspace from an empty or messy folder, creating AGENTS.md, README.md, layered directories, .agents/ extension folders, TODO.md, and optional Git setup. Use when the user asks to "初始化工作区", "帮我建项目骨架", "按标准初始化这个目录", "init workspace", "scaffold agent workspace", or "setup AGENTS.md".
+description: Initializes a clean, Agent-friendly local workspace from an empty or messy folder, creating AGENTS.md, README.md, layered directories, .agents/ extension folders, TODO.md, and optional Git setup. Use when the user asks to "init workspace", "scaffold agent workspace", "setup AGENTS.md", "initialize this folder for AI", "初始化工作区", "帮我建项目骨架", or "按标准初始化这个目录".
 ---
 
-# Agent 工作区标准化初始化（agent-workspace-init）
+# Agent Workspace Initializer (`agent-workspace-init`)
 
-## 目标
+## Goal
 
-将一个空白或杂乱的本地文件夹，改造为**人与 Agent 都能长期高效协作的标准工作区**：结构克制清晰、输入与产出隔离、规矩落在文件里、跨会话可接力。
+Transform an empty or messy local folder into a **clean, sustainable workspace for human + AI Agent collaboration** — with clear boundaries, separated inputs and outputs, written standing rules, and cross-session continuity.
 
-## 执行步骤
+> **Language Rule**: Always communicate with the user and author generated workspace files (`AGENTS.md`, `README.md`, `TODO.md`) in the user's conversation language.
 
-### 1. 检查当前目录现状
+## Workflow
 
-1. 列出当前工作区根目录的一级内容，判断是**空目录**还是**非空/杂乱目录**，并检查是否已存在 `AGENTS.md`、`README.md`、`TODO.md`、`.git/` 或 `.agents/`。
-2. **红线**：
-   - 严禁静默覆盖或删除任何已有文件；
-   - 如已存在 `AGENTS.md` 或 `README.md`，先说明差异并询问用户「保留原文件做增量补充」还是「跳过」。
-3. **非空/杂乱目录安全策略**：
-   - 扫描现有文件后，向用户展示一张简短的「旧文件归类建议表」（说明建议移动到哪个子目录、哪些保留不动），**必须等待用户确认后再执行移动**；
-   - 如果用户不想动原有文件，采用「最小改动模式」：只新增 `AGENTS.md`、`README.md`、`TODO.md` 和标准空目录，保持原有文件原地不动。
+### 1. Inspect the Current Directory
 
-### 2. 明确工作区定位与可选项
+1. List top-level items in the target workspace root to determine whether it is **empty** or **non-empty / messy**, and check for existing `AGENTS.md`, `README.md`, `TODO.md`, `.git/`, or `.agents/`.
+2. **Hard Rules**:
+   - NEVER silently overwrite or delete any existing files.
+   - If `AGENTS.md` or `README.md` already exists, explain the differences and ask the user whether to merge incrementally or skip.
+3. **Safety Protocol for Non-Empty / Messy Folders**:
+   - Scan existing files and present a concise **Reorganization Proposal Table** (which files to move into which subfolder, and which stay untouched). **Wait for explicit user confirmation before moving any file.**
+   - If the user prefers not to move existing files, use **Minimal-Touch Mode**: only add `AGENTS.md`, `README.md`, `TODO.md`, and standard empty directories while leaving all existing files in place.
 
-- 如果用户已在指令中说明用途，直接提炼目标、产出与红线，跳过重复提问。
-- 信息不足时，用**最多 4 个简短问题**一次确认：
-  1. **核心用途**：这个工作区主要用来做什么？（如：内容创作、办公数据分析、软件开发、个人知识库）
-  2. **常见产出**：日常高频产出什么类型的文件？
-  3. **行为红线**：有没有必须遵守的约束？（如：绝不修改原始素材、不写入密钥或个人隐私、大改动前先列计划确认）
-  4. **Git 版本管理（默认：否）**：是否需要同时初始化本地 Git 仓库，方便做版本回退或后续托管到 GitHub？（默认选「否」，不熟悉 Git 可直接跳过）
+### 2. Clarify Workspace Purpose & Options
 
-### 3. 生成标准工作区骨架
+- If the user already specified the purpose, outputs, and constraints in their prompt, extract them directly and avoid redundant questions.
+- Otherwise, ask **at most 4 concise questions** in one turn:
+  1. **Primary Purpose**: What will this workspace be used for? (e.g., content creation, office/data analysis, software development, personal knowledge base)
+  2. **Key Deliverables**: What file types or outputs will be produced frequently?
+  3. **Hard Boundaries (Rules)**: Any strict constraints? (e.g., never modify raw source files, never store secrets or personal data in docs, confirm plan before major edits)
+  4. **Git Version Control (Default: No)**: Do you want to initialize a local Git repository for version history or future GitHub hosting? (Default: **No** — skip if unfamiliar with Git)
 
-保持一级目录克制（业务目录不超过 4～5 个），按需生成以下结构：
+### 3. Scaffold the Standard Workspace
 
-1. **`AGENTS.md`（必建，给 Agent 看的工作区说明书）**
-   必须包含以下 4 个章节：
-   - **工作区定位**：一句话说明目录用途与核心目标；
-   - **目录约定**：写清每个文件夹「放什么」以及「不放什么」；
-   - **标准工作流**：从原始输入 → 处理过程 → 验收交付的简明步骤；
-   - **行为红线（Rules）**：具体可执行的禁止事项。
-   - **质量门槛**：总长度控制在 1～2 页内（作为精简入口，不塞长篇素材）；每条红线必须具体可执行（例如「绝不修改 `raw/` 下原始文件」），禁止写「注意安全」这类空话。
-2. **`README.md`（必建，给人看的门面与导航）**
-   - 项目简介、目录结构树、快速开始与日常使用方式。
-3. **`.agents/` 扩展能力预留区（按需创建）**
-   - 创建 `.agents/rules/`（项目专属规则）与 `.agents/skills/`（项目级技能包），空目录可放 `.gitkeep` 占位，方便后续随项目演进沉淀规则与技能。
-4. **场景化分层业务目录（按需选择其一，或按用户描述定制）**
-   核心原则：**原始输入（尽量只读）、处理过程、最终产出、复用模板**物理分离。
-   - **内容创作 / 知识管理类**：`inbox/`（原始素材与灵感）、`drafts/`（进行中草稿）、`published/`（定稿区）、`assets/`（图片与附件）、`templates/`（复用模板）
-   - **办公 / 数据处理类**：`raw/`（只读原始数据）、`work/`（清洗与分析中间稿）、`output/`（最终交付物）、`templates/`（常用模板）
-   - **代码 / 工程开发类**：`src/`（源代码）、`docs/`（需求与架构文档）、`tests/`（测试）、`scripts/`（辅助脚本）
-5. **进度与跨工具兼容文件**
-   - `TODO.md`：轻量任务清单，用于跨会话记录当前进度与下一步；
-   - **Claude Code 兼容（可选）**：仅当用户明确提到使用 Claude Code 时，询问是否顺手创建一个极简 `CLAUDE.md`（内容仅指向并引用 `AGENTS.md`），坚持以 `AGENTS.md` 为唯一真相源，避免两份规则不同步。
+Keep the top-level layout restrained (no more than 4–5 business directories) and generate the following components:
 
-### 4. 可选：Git 版本管理初始化（仅当用户明确选择「是」时执行）
+1. **`AGENTS.md` (Required — Standing Instructions for Agents)**
+   Must include 4 concise sections:
+   - **Workspace Purpose**: One sentence defining the goal and scope.
+   - **Directory Conventions**: Explicitly state what goes into each folder **and** what does NOT.
+   - **Standard Workflow**: Clear flow from raw inputs → working drafts → verified outputs.
+   - **Hard Rules**: Concrete, enforceable prohibitions.
+   - **Quality Bar**: Keep total length concise (1–2 pages max as a fast entry point; never dump raw materials inside). Every rule must be concrete and testable (e.g., "Never edit or delete files under `raw/`"), avoiding vague platitudes like "be careful".
+2. **`README.md` (Required — Human Entry Point)**
+   - Project overview, directory tree, quick start, and daily usage notes.
+3. **`.agents/` Extension Directories (Recommended)**
+   - Create `.agents/rules/` (project-specific rules) and `.agents/skills/` (project-local reusable skills), with `.gitkeep` placeholders if empty, so the workspace scales cleanly over time.
+4. **Layered Business Directories (Choose one archetype or customize)**
+   Core principle: physically separate **read-only inputs**, **working drafts**, **final outputs**, and **reusable templates**.
+   - **Content / Knowledge**: `inbox/` (raw sources & ideas), `drafts/` (work in progress), `published/` (finalized pieces), `assets/` (images & attachments), `templates/` (reusable templates)
+   - **Office / Data Analysis**: `raw/` (read-only raw data), `work/` (intermediate scripts & working files), `output/` (final reports & deliverables), `templates/` (reusable templates)
+   - **Software / Engineering**: `src/` (source code), `docs/` (specs & architecture docs), `tests/` (test suite), `scripts/` (helper scripts)
+5. **Continuity & Cross-Tool Compatibility**
+   - `TODO.md`: Lightweight task list for tracking progress and next steps across sessions.
+   - **Claude Code Compatibility (Optional)**: Only if the user mentions using Claude Code, ask whether to create a minimal `CLAUDE.md` that simply references `AGENTS.md`, keeping `AGENTS.md` as the single source of truth to prevent rule drift.
 
-如果用户未开启 Git 选项，**跳过本步**，且不必强行创建 `.gitignore`（除非用户要求）。
+### 4. Optional: Git Initialization (Only When User Selects "Yes")
 
-当用户选择启用 Git 时：
-1. **前置检查**：先检查本机是否安装了 `git`，以及当前目录或父目录是否已存在 `.git/` 仓库（若已在仓库内，停止执行 `git init` 并告知用户，避免嵌套冲突）。
-2. **安全初始化**：
-   - 执行 `git init`；
-   - 生成 `.gitignore`，默认忽略 `.DS_Store`、`Thumbs.db`、`.env`、`*.key`、`*.pem` 及常见缓存目录，防止敏感信息入库；
-   - 询问用户是否需要做一次本地初始提交（如 `chore: initialize agent workspace`）。
-3. **红线与引导**：
-   - **严禁**擅自执行 `git push` 或修改远程 Git 仓库配置；
-   - 若用户希望后续托管到 GitHub，在验收报告中附上官方新手教程链接：
-     - [Pro Git 官方中文教程](https://git-scm.com/book/zh/v2)
-     - [GitHub Hello World 入门指南](https://docs.github.com/zh/get-started/start-your-journey/hello-world)
+If the user did not opt into Git, **skip this step** and do not force-create `.gitignore` unless requested.
 
-### 5. 输出初始化验收报告
+When the user explicitly opts into Git:
+1. **Pre-flight Checks**: Verify `git` is installed and check whether the current directory or any parent directory is already inside a `.git/` repository (if so, stop before running `git init` and inform the user to avoid nested repos).
+2. **Safe Setup**:
+   - Run `git init`.
+   - Generate `.gitignore` ignoring `.DS_Store`, `Thumbs.db`, `.env`, `*.key`, `*.pem`, and common cache folders to protect sensitive data.
+   - Ask whether to create an initial local commit (e.g., `chore: initialize agent workspace`).
+3. **Guardrails & Beginner Guides**:
+   - **NEVER** run `git push` or modify remote repository settings without explicit user instruction.
+   - If the user wants to host the workspace on GitHub later, include beginner-friendly official tutorial links in the final report:
+     - [Pro Git Book](https://git-scm.com/book/en/v2) (Chinese: [Pro Git 中文版](https://git-scm.com/book/zh/v2))
+     - [GitHub Hello World Guide](https://docs.github.com/en/get-started/start-your-journey/hello-world) (Chinese: [GitHub 入门指南](https://docs.github.com/zh/get-started/start-your-journey/hello-world))
 
-完成创建后，对照实际磁盘结果输出简洁的验收报告：
-- 最终的目录结构树；
-- 每个核心文件（`AGENTS.md`、`README.md`、`TODO.md`、`.agents/`）的作用简述；
-- Git 状态说明（如已启用，附上上述新手教程链接与下一步托管提示）；
-- **推荐的第一条日常指令示例**，帮用户立刻开始在新工作区里干活。
+### 5. Deliver the Verification Report
+
+After verifying the actual files on disk, present a concise summary containing:
+- The final directory tree;
+- A one-line explanation of each core file (`AGENTS.md`, `README.md`, `TODO.md`, `.agents/`);
+- Git status and beginner guide links (if Git was enabled);
+- **One recommended starter prompt** so the user can immediately put the new workspace to work.
